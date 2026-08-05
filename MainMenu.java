@@ -1,5 +1,4 @@
-import java.awt.Font;
-
+import java.awt.*;
 import javax.swing.ImageIcon;
 import javax.swing.JFrame;
 import javax.swing.JLabel;
@@ -18,6 +17,7 @@ public class MainMenu {
         label.setHorizontalAlignment(JLabel.CENTER);
         label.setVerticalAlignment(JLabel.TOP);
         label.setFont(new Font("RetroByte",Font.BOLD,20));
+        label.setForeground(Color.ORANGE);
 
         //Frame
         JFrame frame = new JFrame("Chess Simulation");
