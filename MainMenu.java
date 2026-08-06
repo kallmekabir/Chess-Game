@@ -13,7 +13,6 @@ public class MainMenu {
         //Label for displaying text, images etc.
         JLabel label = new JLabel();
         label.setText("Main Menu");
-        //label.setIcon(icon);
         label.setHorizontalAlignment(JLabel.CENTER);
         label.setVerticalAlignment(JLabel.TOP);
         label.setFont(new Font("RetroByte",Font.BOLD,20));
