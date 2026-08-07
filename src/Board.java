@@ -1,17 +1,23 @@
-import javax.swing.JFrame;
+package src;
 import javax.swing.JPanel;
 import java.awt.*;
+import javax.swing.JLabel;
+import javax.swing.ImageIcon;
 
 
 public class Board {
     private JPanel panel;
+    private JPanel[][] boxes;
 
     public Board() {
+        //The Black Panel and boxes to store location of each box in the board
         panel = new JPanel();
+        boxes = new JPanel[8][8];
+
         panel.setBackground(Color.BLACK);
         panel.setLayout(new GridLayout(8,8));
 
-        //Odd even to arrange different grids for the chessboard
+        //Odd even colors to arrange different grids for the chessboard
         for(int rows = 0; rows < 8; rows++) {
             for(int cols = 0; cols < 8; cols++) {
                 JPanel box = new JPanel();
@@ -21,24 +27,23 @@ public class Board {
                 } else {
                     box.setBackground(new Color(220, 215, 201));
                 }
+                boxes[rows][cols] = box;
                 panel.add(box);
             }
         }
     }
 
+    //Might skip part Jpanel so keep in mind
     public JPanel getPanel() {
         return panel;
     }
-    public static void main(String[] args) {
-        //A board object to acess the methods
-        Board board = new Board();
 
-        JFrame frame = new JFrame("Chess Simulation");
-        frame.setSize(600,600);
-        frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
-        frame.add(board.getPanel());
-        frame.setResizable(false);
-        frame.setVisible(true);
+    public JPanel getBoxes(int xPos, int yPos) {
+        return boxes[xPos][yPos];
+    }
 
+    //Specific panel that is accessed through coordinates, adds a new label with a specific icon
+    public void setLabel(int xPos, int yPos, ImageIcon pieceIcon) {
+        boxes[xPos][yPos].add(new JLabel(pieceIcon));
     }
 }
