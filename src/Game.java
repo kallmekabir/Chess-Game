@@ -26,9 +26,11 @@ public class Game {
     }
 
     public void start() {
-        //Need to tie these into methods like createKing, createKnight
-        Pieces blackKing = new King();
-        board.setLabel(0, 3, blackKing.getPiece());
+        //Sends in static color objects rather Strings
+        Pieces bKing = new King(PieceColor.BLACK);
+        Pieces wKing = new King(PieceColor.WHITE);
+        board.setLabel(3, 0, bKing.getPiece());
+        board.setLabel(3, 7, wKing.getPiece());
         
         frame.setVisible(true);
     }
