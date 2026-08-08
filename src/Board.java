@@ -44,6 +44,10 @@ public class Board {
 
     //Specific panel that is accessed through coordinates, adds a new label with a specific icon
     public void setLabel(int xPos, int yPos, ImageIcon pieceIcon) {
-        boxes[xPos][yPos].add(new JLabel(pieceIcon));
+        //Need to fix this, issues with allignment of pieces
+        JLabel piece = new JLabel(pieceIcon);
+        piece.setVerticalAlignment(JLabel.TOP);
+        piece.setHorizontalAlignment(2);
+        boxes[yPos][xPos].add(piece);
     }
 }
