@@ -8,11 +8,13 @@ import javax.swing.ImageIcon;
 public class Board {
     private JPanel panel;
     private JPanel[][] boxes;
+    private Pieces images;
 
     public Board() {
         //The Black Panel and boxes to store location of each box in the board
         panel = new JPanel();
         boxes = new JPanel[8][8];
+        images = new Pieces("");
 
         panel.setBackground(Color.BLACK);
         panel.setLayout(new GridLayout(8,8));
@@ -42,12 +44,14 @@ public class Board {
         return boxes[xPos][yPos];
     }
 
+    public ImageIcon getHashImages() {
+
+    }
+
     //Specific panel that is accessed through coordinates, adds a new label with a specific icon
     public void setLabel(int xPos, int yPos, ImageIcon pieceIcon) {
         //Need to fix this, issues with allignment of pieces
         JLabel piece = new JLabel(pieceIcon);
-        piece.setVerticalAlignment(JLabel.TOP);
-        piece.setHorizontalAlignment(2);
         boxes[yPos][xPos].add(piece);
     }
 }

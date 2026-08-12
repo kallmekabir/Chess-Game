@@ -29,8 +29,7 @@ public class Game {
         //Sends in static color objects rather Strings
         Pieces bKing = new King(PieceColor.BLACK);
         Pieces wKing = new King(PieceColor.WHITE);
-        board.setLabel(3, 0, bKing.getPiece());
-        board.setLabel(3, 7, wKing.getPiece());
+        
         
         frame.setVisible(true);
     }
